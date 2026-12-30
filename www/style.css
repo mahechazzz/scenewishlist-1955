@@ -1,0 +1,1270 @@
+/* ==========================================================================
+   RAWR XD - SCENE / SCENECORE / MYSPACE 2008 AESTHETIC STYLESHEET
+   Neon Pink, Hot Fucsia, Jet Black, Electric Cyan & Leopard Sparkles
+   ========================================================================== */
+
+:root {
+  --neon-pink: #ff1493;
+  --hot-pink: #ff69b4;
+  --deep-fuchsia: #d10074;
+  --electric-cyan: #00ffff;
+  --acid-yellow: #faff00;
+  --lime-toxic: #39ff14;
+  --emo-black: #0b070f;
+  --dark-purple: #1b0a24;
+  --card-bg: rgba(18, 5, 23, 0.92);
+  --border-neon: 2px solid var(--neon-pink);
+  --shadow-neon: 0 0 12px rgba(255, 20, 147, 0.75), 0 0 25px rgba(255, 105, 180, 0.4);
+  --shadow-cyan: 0 0 12px rgba(0, 255, 255, 0.75), 0 0 20px rgba(0, 255, 255, 0.35);
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-silk: 'Silkscreen', cursive;
+  --font-vt: 'VT323', monospace;
+  --font-sans: 'Space Grotesk', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scrollbar Scene Core */
+::-webkit-scrollbar {
+  width: 12px;
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--neon-pink),
+    var(--neon-pink) 6px,
+    #000 6px,
+    #000 12px
+  );
+  border: 1px solid var(--electric-cyan);
+}
+
+body.scene-body {
+  min-height: 100vh;
+  background-color: var(--emo-black);
+  /* Patrón Estilizado de Leopardo Neón / Hot Pink & Fucsia en SVG embebido */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.15) 0%, transparent 80%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%230f0412'/%3E%3Cg fill='%23ff1493' fill-opacity='0.55'%3E%3Cpath d='M30,30 C35,20 50,22 55,35 C60,45 45,55 35,52 C25,50 24,38 30,30 Z'/%3E%3Ccircle cx='42' cy='38' r='7' fill='%23000'/%3E%3Cpath d='M110,40 C115,25 130,28 138,42 C145,55 130,65 118,60 C108,55 105,48 110,40 Z'/%3E%3Ccircle cx='124' cy='48' r='6' fill='%23000'/%3E%3Cpath d='M70,95 C75,82 92,85 98,100 C103,115 88,124 75,118 C65,112 65,102 70,95 Z'/%3E%3Ccircle cx='84' cy='105' r='8' fill='%23000'/%3E%3Cpath d='M25,120 C30,110 42,112 48,124 C52,134 40,144 30,138 C22,132 20,125 25,120 Z'/%3E%3Ccircle cx='36' cy='128' r='5' fill='%23000'/%3E%3Cpath d='M130,115 C136,105 148,108 152,120 C156,130 144,140 134,135 C126,130 125,122 130,115 Z'/%3E%3Ccircle cx='140' cy='124' r='5' fill='%23000'/%3E%3C/g%3E%3Cg fill='%23ff69b4' fill-opacity='0.4'%3E%3Cpath d='M80,25 C84,18 94,20 98,28 C102,35 92,42 85,38 C78,35 77,30 80,25 Z'/%3E%3Ccircle cx='89' cy='31' r='4' fill='%23000'/%3E%3Cpath d='M15,75 C18,68 28,70 32,78 C35,85 26,92 20,88 C15,85 13,80 15,75 Z'/%3E%3Ccircle cx='23' cy='81' r='3.5' fill='%23000'/%3E%3Cpath d='M135,80 C138,72 148,74 152,82 C155,90 146,96 140,92 C134,89 133,84 135,80 Z'/%3E%3Ccircle cx='143' cy='86' r='4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  color: #fff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Canvas de Glitter en Fondo */
+#glitterCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Barra superior MySpace 2008 */
+.myspace-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: #000;
+  border-bottom: 3px solid var(--neon-pink);
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.6);
+  font-family: var(--font-silk);
+  font-size: 0.75rem;
+  color: var(--neon-pink);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  gap: 12px;
+}
+
+.blink-tag {
+  background: var(--neon-pink);
+  color: #000;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  animation: blinkFast 1s infinite;
+  white-space: nowrap;
+}
+
+.marquee-wrapper {
+  flex: 1;
+  overflow: hidden;
+  color: var(--acid-yellow);
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.sound-toggle-btn {
+  background: #190520;
+  border: 1px dashed var(--electric-cyan);
+  color: var(--electric-cyan);
+  padding: 3px 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.7rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sound-toggle-btn:hover {
+  background: var(--electric-cyan);
+  color: #000;
+}
+
+/* Contenedor Principal */
+.page-container {
+  max-width: 1140px;
+  margin: 20px auto 50px auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   HERO PROFILE CARD (MYSPACE STYLE)
+   ========================================================================== */
+
+.scene-hero-card {
+  background: var(--card-bg);
+  border: 3px solid var(--neon-pink);
+  outline: 3px dashed var(--electric-cyan);
+  outline-offset: -8px;
+  box-shadow: var(--shadow-neon);
+  border-radius: 8px;
+  padding: 24px 20px 18px 20px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.checker-banner {
+  height: 14px;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: repeating-conic-gradient(#ff1493 0% 25%, #000 0% 50%) 50% / 14px 14px;
+  border-bottom: 1px solid #fff;
+  border-radius: 5px 5px 0 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.scene-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-frame {
+  width: 120px;
+  height: 120px;
+  background: #000;
+  border: 4px solid var(--hot-pink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px var(--neon-pink);
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-flash {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-25deg);
+  animation: shineScan 3.5s infinite;
+}
+
+.avatar-inner {
+  font-size: 2.8rem;
+  user-select: none;
+}
+
+.rawr-badge {
+  position: absolute;
+  bottom: -10px;
+  right: -12px;
+  background: var(--acid-yellow);
+  color: #000;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 4px 6px;
+  font-weight: bold;
+  border: 2px solid #000;
+  transform: rotate(-8deg);
+  box-shadow: 2px 2px 0 var(--neon-pink);
+}
+
+.couple-title-area {
+  flex: 1;
+}
+
+.editable-title-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1.glitter-text {
+  font-family: var(--font-vt);
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 
+    0 0 5px var(--neon-pink),
+    0 0 15px var(--hot-pink),
+    0 0 30px var(--deep-fuchsia),
+    2px 2px 0 #000;
+  line-height: 1.1;
+  outline: none;
+  border-bottom: 2px dotted transparent;
+  transition: border-color 0.2s;
+}
+
+h1.glitter-text:focus {
+  border-bottom: 2px dotted var(--electric-cyan);
+  background: rgba(255, 20, 147, 0.2);
+}
+
+.edit-pill-btn {
+  background: #000;
+  border: 1px solid var(--electric-cyan);
+  color: var(--electric-cyan);
+  font-family: var(--font-silk);
+  font-size: 0.65rem;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.edit-pill-btn:hover {
+  background: var(--electric-cyan);
+  color: #000;
+  box-shadow: var(--shadow-cyan);
+}
+
+.scene-quote {
+  font-family: var(--font-vt);
+  font-size: 1.4rem;
+  color: var(--hot-pink);
+  margin-top: 6px;
+  font-style: italic;
+  outline: none;
+}
+
+.scene-quote:focus {
+  background: rgba(0, 255, 255, 0.15);
+}
+
+.profile-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--neon-pink);
+  font-family: var(--font-silk);
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.stat-pill strong {
+  color: var(--acid-yellow);
+}
+
+/* Barra de botones de accion */
+.action-dock {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(255, 20, 147, 0.4);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SCENE BUTTONS
+   ========================================================================== */
+
+.scene-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  padding: 10px 16px;
+  text-transform: uppercase;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  user-select: none;
+  text-decoration: none;
+}
+
+.scene-btn:hover {
+  transform: translateY(-2px);
+}
+
+.scene-btn:active {
+  transform: translateY(2px);
+}
+
+.btn-neon-pink {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 4px 4px 0 #000, 0 0 15px rgba(255, 20, 147, 0.7);
+}
+.btn-neon-pink:hover {
+  background: #ff33aa;
+  box-shadow: 5px 5px 0 #000, 0 0 25px var(--neon-pink);
+}
+
+.btn-neon-cyan {
+  background: var(--electric-cyan);
+  color: #000;
+  box-shadow: 4px 4px 0 #000, 0 0 15px rgba(0, 255, 255, 0.6);
+}
+.btn-neon-cyan:hover {
+  background: #7affff;
+  box-shadow: 5px 5px 0 #000, 0 0 25px var(--electric-cyan);
+}
+
+.btn-neon-yellow {
+  background: var(--acid-yellow);
+  color: #000;
+  box-shadow: 4px 4px 0 #000, 0 0 15px rgba(250, 255, 0, 0.6);
+}
+.btn-neon-yellow:hover {
+  background: #ffff55;
+  box-shadow: 5px 5px 0 #000, 0 0 22px var(--acid-yellow);
+}
+
+.btn-retro-black {
+  background: #000;
+  color: var(--hot-pink);
+  border: 2px solid var(--hot-pink);
+  box-shadow: 3px 3px 0 rgba(255, 105, 180, 0.4);
+}
+.btn-retro-black:hover {
+  background: var(--hot-pink);
+  color: #000;
+}
+
+/* ==========================================================================
+   MYSPACE MUSIC PLAYER WIDGET
+   ========================================================================== */
+
+.myspace-player-widget {
+  background: #000;
+  border: 2px solid var(--neon-pink);
+  box-shadow: 0 0 10px rgba(255, 20, 147, 0.4);
+  padding: 8px 14px;
+  margin-bottom: 24px;
+  font-family: var(--font-silk);
+  border-radius: 4px;
+}
+
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  color: var(--neon-pink);
+  margin-bottom: 6px;
+  border-bottom: 1px dotted #333;
+  padding-bottom: 4px;
+}
+
+.eq-bars {
+  display: inline-flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 12px;
+}
+
+.eq-bars span {
+  width: 3px;
+  background: var(--electric-cyan);
+  height: 4px;
+}
+
+.playing .eq-bars span:nth-child(1) { animation: eqJump 0.4s infinite alternate; }
+.playing .eq-bars span:nth-child(2) { animation: eqJump 0.7s infinite alternate 0.1s; }
+.playing .eq-bars span:nth-child(3) { animation: eqJump 0.5s infinite alternate 0.2s; }
+.playing .eq-bars span:nth-child(4) { animation: eqJump 0.6s infinite alternate 0.15s; }
+
+.player-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-ctrl-btn {
+  background: var(--neon-pink);
+  color: #fff;
+  border: 1px solid #000;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.player-ctrl-btn:hover {
+  background: var(--electric-cyan);
+  color: #000;
+}
+
+.track-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.track-title {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--acid-yellow);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: #222;
+  border: 1px solid #444;
+  position: relative;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--neon-pink), var(--electric-cyan) 8px);
+  transition: width 0.1s linear;
+}
+
+.track-time {
+  font-size: 0.65rem;
+  color: #888;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   FILTROS Y BUSCADOR
+   ========================================================================== */
+
+.wishlist-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #000;
+  border: 2px solid #444;
+  color: #bbb;
+  font-family: var(--font-silk);
+  font-size: 0.7rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--neon-pink);
+  border-color: #fff;
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.search-box {
+  flex: 1;
+  max-width: 320px;
+}
+
+.search-box input {
+  width: 100%;
+  background: #000;
+  border: 2px solid var(--electric-cyan);
+  color: #fff;
+  font-family: var(--font-vt);
+  font-size: 1.25rem;
+  padding: 6px 12px;
+  outline: none;
+  box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.search-box input:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* ==========================================================================
+   WISHLIST GRID & CARDS
+   ========================================================================== */
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+/* Tarjeta individual Scene */
+.wish-card {
+  background: var(--card-bg);
+  border: 3px solid var(--neon-pink);
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 #000, 0 0 15px rgba(255, 20, 147, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 8px 8px 0 #000, 0 0 25px var(--neon-pink);
+  border-color: var(--electric-cyan);
+}
+
+.wish-card.is-completed {
+  border-color: var(--lime-toxic);
+  box-shadow: 6px 6px 0 #000, 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+.card-top-strip {
+  height: 8px;
+  background-image: repeating-linear-gradient(45deg, var(--neon-pink), var(--neon-pink) 8px, #000 8px, #000 16px);
+}
+
+.wish-card.is-completed .card-top-strip {
+  background-image: repeating-linear-gradient(45deg, var(--lime-toxic), var(--lime-toxic) 8px, #000 8px, #000 16px);
+}
+
+.card-inner {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Imagen estilo polaroid dentro de card */
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #000;
+  border: 3px solid #fff;
+  outline: 2px dashed #000;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.wish-card:hover .card-image-wrap img {
+  transform: scale(1.06);
+}
+
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #290833 0%, #0c0211 100%);
+  color: var(--hot-pink);
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  text-align: center;
+  padding: 10px;
+}
+
+.image-fallback .fallback-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  animation: emoPulse 2s infinite ease-in-out;
+}
+
+/* Stickers decorativos sobre la imagen */
+.card-sticker {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--acid-yellow);
+  color: #000;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border: 2px solid #000;
+  transform: rotate(6deg);
+  box-shadow: 2px 2px 0 #000;
+  z-index: 2;
+}
+
+.card-completed-stamp {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  background: rgba(0, 0, 0, 0.88);
+  border: 3px solid var(--lime-toxic);
+  color: var(--lime-toxic);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  text-shadow: 0 0 10px var(--lime-toxic);
+  box-shadow: 0 0 15px var(--lime-toxic);
+  text-align: center;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+/* Metadata de Card */
+.card-badges-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.category-tag {
+  background: #111;
+  border: 1px solid var(--electric-cyan);
+  color: var(--electric-cyan);
+  font-family: var(--font-silk);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.priority-tag {
+  background: rgba(255, 20, 147, 0.2);
+  border: 1px solid var(--neon-pink);
+  color: var(--hot-pink);
+  font-family: var(--font-silk);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.card-title {
+  font-family: var(--font-vt);
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #ddd;
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1;
+}
+
+.card-link-box {
+  margin-bottom: 14px;
+}
+
+.shop-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #000;
+  border: 2px solid var(--acid-yellow);
+  color: var(--acid-yellow);
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 6px 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.shop-link-btn:hover {
+  background: var(--acid-yellow);
+  color: #000;
+  box-shadow: 0 0 12px var(--acid-yellow);
+}
+
+/* Acciones en Card */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.card-toggle-btn {
+  flex: 1;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 8px 6px;
+  border: 2px solid #000;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.card-toggle-btn.mark-done {
+  background: var(--neon-pink);
+  color: #fff;
+}
+.card-toggle-btn.mark-done:hover {
+  background: #ff33aa;
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.card-toggle-btn.mark-undone {
+  background: var(--lime-toxic);
+  color: #000;
+}
+.card-toggle-btn.mark-undone:hover {
+  background: #5fff42;
+  box-shadow: 0 0 10px var(--lime-toxic);
+}
+
+.card-del-btn, .card-edit-btn {
+  background: #000;
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  font-size: 0.8rem;
+  padding: 0 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card-edit-btn {
+  border-color: var(--electric-cyan);
+  color: var(--electric-cyan);
+}
+
+.card-del-btn:hover {
+  background: #ff4444;
+  color: #000;
+}
+.card-edit-btn:hover {
+  background: var(--electric-cyan);
+  color: #000;
+}
+
+/* ==========================================================================
+   ESTADO VACÍO
+   ========================================================================== */
+
+.empty-state {
+  text-align: center;
+  background: var(--card-bg);
+  border: 3px dashed var(--neon-pink);
+  padding: 40px 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-emo-art {
+  font-family: var(--font-vt);
+  font-size: 3.5rem;
+  color: var(--electric-cyan);
+  margin-bottom: 12px;
+}
+
+.empty-state h2 {
+  font-family: var(--font-vt);
+  font-size: 2.2rem;
+  color: var(--acid-yellow);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #bbb;
+  margin-bottom: 18px;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   FOOTER CON BLINKIES
+   ========================================================================== */
+
+.scene-footer {
+  margin-top: 45px;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 2px dashed rgba(255, 20, 147, 0.4);
+}
+
+.blinkies-shelf {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.blinky {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 3px 6px;
+  border: 1px solid #fff;
+  box-shadow: 2px 2px 0 #000;
+  user-select: none;
+}
+
+.blinky.b1 { background: #ff1493; color: #fff; }
+.blinky.b2 { background: #00ffff; color: #000; }
+.blinky.b3 { background: #faff00; color: #000; }
+.blinky.b4 { background: #110022; color: #ff69b4; border-color: #ff69b4; }
+.blinky.b5 { background: #000; color: #39ff14; border-color: #39ff14; }
+
+.footer-credit {
+  font-family: var(--font-silk);
+  font-size: 0.7rem;
+  color: #888;
+}
+
+/* ==========================================================================
+   MODALES (ESTILO VENTANA RETRO / Y2K)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.scene-modal-window {
+  background: #0f0412;
+  border: 3px solid var(--neon-pink);
+  outline: 3px dashed var(--electric-cyan);
+  outline-offset: -7px;
+  box-shadow: 0 0 35px rgba(255, 20, 147, 0.8), 8px 8px 0 #000;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  animation: popIn 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.scene-modal-window.modal-wide {
+  max-width: 720px;
+}
+
+.modal-titlebar {
+  background: linear-gradient(90deg, #ff1493, #8a0050);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #000;
+}
+
+.modal-close-x {
+  background: #000;
+  border: 1px solid #fff;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.modal-close-x:hover {
+  background: #ff0044;
+}
+
+.modal-inner {
+  padding: 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Formularios */
+.form-row {
+  margin-bottom: 14px;
+}
+
+.form-row label {
+  display: block;
+  font-family: var(--font-silk);
+  font-size: 0.7rem;
+  color: var(--hot-pink);
+  margin-bottom: 6px;
+}
+
+.form-row label .req {
+  color: var(--electric-cyan);
+}
+
+.form-group-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+input[type="text"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  background: #000;
+  border: 2px solid var(--neon-pink);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  outline: none;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+select {
+  font-family: var(--font-silk);
+  font-size: 0.75rem;
+  background-color: #0d0112;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--electric-cyan);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Selector de Tabs de Imagen */
+.image-source-box {
+  background: rgba(0,0,0,0.5);
+  border: 1px dashed var(--hot-pink);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.img-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  background: #111;
+  border: 1px solid #555;
+  color: #aaa;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--electric-cyan);
+  color: #000;
+  border-color: #fff;
+  font-weight: 700;
+}
+
+.tab-content.hidden {
+  display: none;
+}
+
+.tip-text {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+.image-preview-wrapper {
+  margin-top: 10px;
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background: #000;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image-preview-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.placeholder-text {
+  font-family: var(--font-silk);
+  font-size: 0.7rem;
+  color: #666;
+  text-align: center;
+  padding: 8px;
+}
+
+.remove-img-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(255, 0, 0, 0.85);
+  color: #fff;
+  border: 1px solid #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.modal-footer-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 20, 147, 0.4);
+}
+
+/* ==========================================================================
+   POLAROID MODAL PREVIEW & CANVAS
+   ========================================================================== */
+
+.polaroid-instruction {
+  font-family: var(--font-vt);
+  font-size: 1.25rem;
+  color: var(--acid-yellow);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.polaroid-preview-area {
+  width: 100%;
+  max-height: 55vh;
+  overflow-y: auto;
+  background: #000;
+  border: 2px solid var(--neon-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-shadow: inset 0 0 20px rgba(255, 20, 147, 0.3);
+}
+
+#polaroidCanvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid #fff;
+  box-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+
+.polaroid-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   TOAST POP-UP RETRO
+   ========================================================================== */
+
+.scene-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #000;
+  border: 3px solid var(--lime-toxic);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  padding: 12px 18px;
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.7), 4px 4px 0 #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideUp 0.3s ease;
+}
+
+.scene-toast.hidden {
+  display: none;
+}
+
+.toast-icon {
+  color: var(--lime-toxic);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+@keyframes blinkFast {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes shineScan {
+  0% { left: -100%; }
+  25% { left: 150%; }
+  100% { left: 150%; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes emoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15) rotate(4deg); }
+}
+
+@keyframes eqJump {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .editable-title-container {
+    justify-content: center;
+  }
+
+  h1.glitter-text {
+    font-size: 2.1rem;
+  }
+
+  .profile-stats {
+    justify-content: center;
+  }
+
+  .action-dock {
+    justify-content: center;
+  }
+
+  .form-group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wishlist-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .player-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .player-ctrl-btn {
+    text-align: center;
+  }
+}
