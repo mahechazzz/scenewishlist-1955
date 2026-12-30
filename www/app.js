@@ -20,44 +20,44 @@
   const DEFAULT_ITEMS = [
     {
       id: 'demo-1',
-      title: 'Botas de Plataforma Demonia Sinister',
-      detail: 'Talla 38 o 39, hebillas de calavera cromadas. ¡Para ir a conciertos juntos y medir 1.90m! x3',
+      title: 'Ejemplo',
+      detail: 'talla 67',
       category: 'Ropa & Zapatos',
       priority: 'Ultra Necesario (Must Have!)',
-      imageUrl: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
-      link: 'https://demoniacult.com',
+      imageUrl: 'https://tse2.mm.bing.net/th/id/OIP.Jc4gcIIV6ps5d2QhmSRvAQHaDt?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
+      link: 'https://tse2.mm.bing.net/th/id/OIP.Jc4gcIIV6ps5d2QhmSRvAQHaDt?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
       completed: false,
       createdAt: Date.now() - 3600000 * 24
     },
     {
       id: 'demo-2',
-      title: 'Cámara Digital Compacta Y2K (Sony CyberShot)',
-      detail: 'Con sensor CCD para sacar fotos quemadas con flash en el espejo para nuestro MySpace ★',
+      title: 'Ejemplo 2',
+      detail: 'para tomarle fotos al cafecito rikito rikito ★',
       category: 'Tech & Retro',
       priority: 'Me Haría Muy Feliz',
-      imageUrl: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80',
+      imageUrl: 'https://i.pinimg.com/originals/13/63/04/136304d59ce786b9ca447a4f050a738e.jpg',
       link: 'https://ebay.com',
       completed: true,
       createdAt: Date.now() - 3600000 * 12
     },
     {
       id: 'demo-3',
-      title: 'Cinturón Doble Tachuelas & Pirámides',
-      detail: 'Color fucsia neón con tachuelas negras mates. Talla M.',
+      title: 'Ejemplo 3',
+      detail: 'Un cafecito',
       category: 'Accesorios & Joyería',
       priority: 'Ultra Necesario (Must Have!)',
-      imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',
+      imageUrl: 'https://i.pinimg.com/originals/7a/e1/23/7ae1237abc665e8913e2986833c82b5b.jpg',
       link: '',
       completed: false,
       createdAt: Date.now() - 3600000 * 6
     },
     {
       id: 'demo-4',
-      title: 'Tinte de Pelo Manic Panic Hot Hot Pink & Cotton Candy',
-      detail: '¡Doble pack para hacernos mechas de mapache (coontails) juntos en casa el viernes! XD',
+      title: 'Este me da pereza (ejemplo)',
+      detail: 'blablabla',
       category: 'Maquillaje & Pelu',
       priority: 'Capricho Emo',
-      imageUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80',
+      imageUrl: 'https://th.bing.com/th/id/OIP.JQoqiCSDt1EyXlz-NsqMuQHaEK?w=310&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3',
       link: 'https://manicpanic.com',
       completed: false,
       createdAt: Date.now() - 3600000 * 2
@@ -65,8 +65,8 @@
   ];
 
   let state = {
-    coupleTitle: "♥ Vicky & Alex's Wishlist ♥",
-    coupleSubtitle: "“i love u more than studded belts, monster energy & black eyeliner x3”",
+    coupleTitle: "♥ Vale & Santiago Wishlist ♥",
+    coupleSubtitle: "“Te amo wapa x3”",
     items: [],
     filter: 'all',
     searchQuery: '',
